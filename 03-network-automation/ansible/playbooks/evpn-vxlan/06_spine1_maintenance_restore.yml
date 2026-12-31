@@ -1,0 +1,55 @@
+---
+# Planned Maintenance Restore Playbook for SPINE1 (Cisco NX-OS)
+# Brings fabric interfaces Ethernet1/1-4 back up, clears IS-IS overload-bit,
+# and waits for IS-IS + BGP EVPN reconvergence before post-cutover validation.
+#
+# Usage:
+#   Dry-run: ansible-playbook ansible/playbooks/evpn-vxlan/06_spine1_maintenance_restore.yml --check --diff
+#   Apply:   ansible-playbook ansible/playbooks/evpn-vxlan/06_spine1_maintenance_restore.yml
+
+- name: Restore SPINE1 back into EVPN-VXLAN fabric after maintenance
+  hosts: SPINE1
+  gather_facts: false
+  vars:
+    isis_process_tag: UNDERLAY
+    fabric_interfaces:
+      - Ethernet1/1
+      - Ethernet1/2
+      - Ethernet1/3
+      - Ethernet1/4
+  tasks:
+    - name: Re-enable SPINE1 fabric links (Ethernet1/1-4)
+      cisco.nxos.nxos_config:
+        parents:
+          - "interface {{ item }}"
+        lines:
+          - no shutdown
+      loop: "{{ fabric_interfaces }}"
+
+    - name: Wait 10 seconds for link-up and initial IS-IS adjacency formation
+      ansible.builtin.pause:
+        seconds: 10
+      when: not ansible_check_mode
+
+    - name: Clear IS-IS overload-bit to resume transit forwarding
+      cisco.nxos.nxos_config:
+        parents:
+          - "router isis {{ isis_process_tag }}"
+        lines:
+          - no set-overload-bit always
+
+    - name: Wait 15 seconds for full BGP L2VPN EVPN reconvergence
+      ansible.builtin.pause:
+        seconds: 15
+      when: not ansible_check_mode
+
+    - name: Verify SPINE1 IS-IS adjacencies and EVPN peers recovered
+      cisco.nxos.nxos_command:
+        commands:
+          - show isis adjacency
+          - show bgp l2vpn evpn summary
+      register: restore_state
+
+    - name: Display post-restore control plane status
+      ansible.builtin.debug:
+        var: restore_state.stdout_lines

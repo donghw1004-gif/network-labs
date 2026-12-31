@@ -1,0 +1,80 @@
+--- snapshots/scB_pre/isis_nxos_SPINE1_ops.txt
++++ snapshots/scB_post/isis_nxos_SPINE1_ops.txt
+ info:
+  instance:
+   UNDERLAY:
+    vrf:
+     default:
+      interfaces:
+       Ethernet1/2:
+        adjacencies:
+         LEAF2:
+          neighbor_snpa:
+           N/A:
+            level:
+             level-2:
+-             hold_timer: 22
++             hold_timer: 24
+       Ethernet1/3:
+        adjacencies:
+         BLEAF3:
+          neighbor_snpa:
+           N/A:
+            level:
+             level-2:
+-             hold_timer: 29
++             hold_timer: 30
+       Ethernet1/4:
+        adjacencies:
+         LEAF4:
+          neighbor_snpa:
+           N/A:
+            level:
+             level-2:
+-             hold_timer: 30
++             hold_timer: 27
+ lsdb:
+  instance:
+   UNDERLAY:
+    vrf:
+     default:
+      level_db:
+       2:
+        BLEAF3.00-00:
+-        checksum: 0x9B09
++        checksum: 0x970B
+-        remaining_lifetime: 1077
++        remaining_lifetime: 1141
+-        sequence: 0x00000009
++        sequence: 0x0000000B
+        LEAF1.00-00:
+-        checksum: 0xBC6E
++        checksum: 0xB671
+-        remaining_lifetime: 686
++        remaining_lifetime: 1140
+-        sequence: 0x0000000B
++        sequence: 0x0000000E
+        LEAF2.00-00:
+-        checksum: 0x6AB4
++        checksum: 0x66B6
+-        remaining_lifetime: 1198
++        remaining_lifetime: 1144
+-        sequence: 0x0000000C
++        sequence: 0x0000000E
+        LEAF4.00-00:
+-        checksum: 0xFF2D
++        checksum: 0xFB2F
+-        remaining_lifetime: 841
++        remaining_lifetime: 1139
+-        sequence: 0x00000005
++        sequence: 0x00000007
+        SPINE1.00-00:
+-        checksum: 0xB979
++        checksum: 0x1113
+-        remaining_lifetime: 1042
++        remaining_lifetime: 1157
+-        sequence: 0x0000000C
++        sequence: 0x0000001B
+        SPINE2.00-00:
+-        remaining_lifetime: 1077
++        remaining_lifetime: 946

@@ -1,0 +1,8 @@
+---
+# Declarative test VLANs used for safe multi-vendor merged/deleted labs
+# (isolated from production/EVPN service VLANs)
+demo_vlans:
+  - vlan_id: 200
+    name: ANSIBLE_WEB
+  - vlan_id: 201
+    name: ANSIBLE_DB

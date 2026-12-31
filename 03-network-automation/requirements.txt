@@ -1,0 +1,11 @@
+ansible>=9.0
+ansible-pylibssh>=1.1
+paramiko>=3.4
+nornir>=3.4
+nornir-netmiko>=1.0
+netmiko>=4.3
+ntc-templates>=4.0
+pytest>=8.0
+deepdiff>=7.0
+rich>=13.7
+pyats[full]>=24.0

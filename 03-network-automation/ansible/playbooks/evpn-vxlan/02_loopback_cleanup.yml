@@ -1,0 +1,10 @@
+---
+- name: Remove test loopbacks from NX-OS spines
+  hosts: SPINE1,SPINE2
+  gather_facts: false
+  tasks:
+    - name: Delete test loopback98 and loopback99 interfaces
+      cisco.nxos.nxos_config:
+        lines:
+          - no interface loopback99
+          - no interface loopback98

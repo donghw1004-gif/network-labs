@@ -1,0 +1,64 @@
+# Enterprise NetDevOps CI/CD Pipeline (Multi-Vendor VXLAN EVPN Fabric)
+# Stages: lint (Ansible syntax) -> verify (pytest + Nornir + DeepDiff) -> backup (Artifacts)
+# Note: Designed for self-hosted GitLab Runner with access to the lab management network.
+# When hosted inside this subdirectory, set GitLab CI/CD config path to:
+#   03-network-automation/.gitlab-ci.yml
+
+stages:
+  - lint
+  - verify
+  - backup
+
+variables:
+  WORK_DIR: "03-network-automation"
+  ANSIBLE_CONFIG: "${CI_PROJECT_DIR}/03-network-automation/ansible/ansible.cfg"
+  ANSIBLE_FORCE_COLOR: "true"
+  NORNIR_CONFIG: "ansible/inventories/nornir/config.yaml"
+
+# Stage 1: Validate syntax for all Ansible playbooks without touching devices
+ansible_syntax_check:
+  stage: lint
+  tags:
+    - netops
+  script:
+    - cd "${WORK_DIR}"
+    - |
+      for pb in ansible/playbooks/evpn-vxlan/*.yml ansible/playbooks/c9k-stack/*.yml; do
+        echo ">>> Checking syntax: $pb"
+        ansible-playbook "$pb" --syntax-check
+      done
+
+# Stage 2A: 14-assertion VXLAN EVPN / IS-IS / vPC / Arista EOS / eBGP verification
+verify_evpn_fabric:
+  stage: verify
+  tags:
+    - netops
+  script:
+    - cd "${WORK_DIR}"
+    - pytest -v tests/test_evpn_fabric.py
+
+# Stage 2B: Zero-hardcoding Golden Operational Baseline drift check via DeepDiff
+verify_golden_baseline:
+  stage: verify
+  tags:
+    - netops
+  script:
+    - cd "${WORK_DIR}"
+    - python3 scripts/baseline.py diff
+  allow_failure: true
+
+# Stage 3: Automated multi-vendor running-config backup archived as CI artifacts
+backup_all_configs:
+  stage: backup
+  tags:
+    - netops
+  script:
+    - cd "${WORK_DIR}"
+    - mkdir -p backups
+    - ansible-playbook ansible/playbooks/evpn-vxlan/01_backup_all.yml
+    - ls -lh backups/
+  artifacts:
+    name: "vxlan-evpn-backups-${CI_COMMIT_SHORT_SHA}"
+    paths:
+      - 03-network-automation/backups/*.cfg
+    expire_in: 30 days

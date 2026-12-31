@@ -1,0 +1,55 @@
+--- snapshots/scA_pre/isis_nxos_BLEAF3_ops.txt
++++ snapshots/scA_post/isis_nxos_BLEAF3_ops.txt
+ info:
+  instance:
+   UNDERLAY:
+    vrf:
+     default:
+      interfaces:
+       Ethernet1/1:
+        adjacencies:
+         SPINE1:
+          neighbor_snpa:
+           N/A:
+            level:
+             level-2:
+-             hold_timer: 33
++             hold_timer: 27
+       Ethernet1/2:
+        adjacencies:
+         SPINE2:
+          neighbor_snpa:
+           N/A:
+            level:
+             level-2:
+-             hold_timer: 25
++             hold_timer: 32
+ lsdb:
+  instance:
+   UNDERLAY:
+    vrf:
+     default:
+      level_db:
+       2:
+        BLEAF3.00-00:
+-        remaining_lifetime: 857
++        remaining_lifetime: 777
+        LEAF1.00-00:
+-        remaining_lifetime: 1045
++        remaining_lifetime: 964
+        LEAF2.00-00:
+-        remaining_lifetime: 1045
++        remaining_lifetime: 965
+        LEAF4.00-00:
+-        checksum: 0x022C
++        checksum: 0xFF2D
+-        remaining_lifetime: 363
++        remaining_lifetime: 1119
+-        sequence: 0x00000004
++        sequence: 0x00000005
+        SPINE1.00-00:
+-        remaining_lifetime: 855
++        remaining_lifetime: 775
+        SPINE2.00-00:
+-        remaining_lifetime: 857
++        remaining_lifetime: 777

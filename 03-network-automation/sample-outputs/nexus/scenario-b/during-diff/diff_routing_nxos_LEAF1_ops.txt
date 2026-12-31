@@ -1,0 +1,106 @@
+--- snapshots/scB_pre/routing_nxos_LEAF1_ops.txt
++++ snapshots/scB_during/routing_nxos_LEAF1_ops.txt
+ info:
+  vrf:
+   default:
+    address_family:
+     ipv4:
+      routes:
+       10.0.12.0/31:
+        next_hop:
+         next_hop_list:
+          1:
+-          next_hop: 10.0.11.0
++          next_hop: 10.255.254.2
+-          outgoing_interface: Ethernet1/1
++          outgoing_interface: Vlan3900
+-         2:
+-          index: 2
+-          next_hop: 10.255.254.2
+-          outgoing_interface: Vlan3900
+-          updated: 00:11:19
+       10.0.13.0/31:
+-       metric: 80
++       metric: 120
+        next_hop:
+         next_hop_list:
+          1:
+-          next_hop: 10.0.11.0
++          next_hop: 10.0.21.0
+-          outgoing_interface: Ethernet1/1
++          outgoing_interface: Ethernet1/2
+       10.0.14.0/31:
+-       metric: 80
++       metric: 90
+        next_hop:
+         next_hop_list:
+          1:
+-          next_hop: 10.0.11.0
++          next_hop: 10.0.21.0
+-          outgoing_interface: Ethernet1/1
++          outgoing_interface: Ethernet1/2
+       10.255.0.13/32:
+        next_hop:
+         next_hop_list:
+          1:
+-          next_hop: 10.0.11.0
++          next_hop: 10.0.21.0
+-          outgoing_interface: Ethernet1/1
++          outgoing_interface: Ethernet1/2
+-         2:
+-          index: 2
+-          next_hop: 10.0.21.0
+-          outgoing_interface: Ethernet1/2
+-          updated: 00:11:43
+       10.255.0.14/32:
+        next_hop:
+         next_hop_list:
+          1:
+-          next_hop: 10.0.11.0
++          next_hop: 10.0.21.0
+-          outgoing_interface: Ethernet1/1
++          outgoing_interface: Ethernet1/2
+-         2:
+-          index: 2
+-          next_hop: 10.0.21.0
+-          outgoing_interface: Ethernet1/2
+-          updated: 00:11:45
+       10.255.1.13/32:
+        next_hop:
+         next_hop_list:
+          1:
+-          next_hop: 10.0.11.0
++          next_hop: 10.0.21.0
+-          outgoing_interface: Ethernet1/1
++          outgoing_interface: Ethernet1/2
+-         2:
+-          index: 2
+-          next_hop: 10.0.21.0
+-          outgoing_interface: Ethernet1/2
+-          updated: 00:11:43
+       10.255.1.14/32:
+        next_hop:
+         next_hop_list:
+          1:
+-          next_hop: 10.0.11.0
++          next_hop: 10.0.21.0
+-          outgoing_interface: Ethernet1/1
++          outgoing_interface: Ethernet1/2
+-         2:
+-          index: 2
+-          next_hop: 10.0.21.0
+-          outgoing_interface: Ethernet1/2
+-          updated: 00:11:45
+-      10.255.0.1/32:
+-       active: True
+-       metric: 41
+-       next_hop:
+-        next_hop_list:
+-         1:
+-          index: 1
+-          next_hop: 10.0.11.0
+-          outgoing_interface: Ethernet1/1
+-          updated: 00:11:43
+-       route: 10.255.0.1/32
+-       route_preference: 115
+-       source_protocol: isis

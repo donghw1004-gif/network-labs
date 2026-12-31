@@ -1,0 +1,29 @@
+--- snapshots/scA_pre/vlan_nxos_LEAF1_ops.txt
++++ snapshots/scA_post/vlan_nxos_LEAF1_ops.txt
+ info:
+  vlans:
+   configuration:
++   200:
++    ip_igmp_snooping: enabled
++   201:
++    ip_igmp_snooping: enabled
++  200:
++   interfaces:
++    index[0]: Port-channel1
++    index[1]: Ethernet1/3
++    index[2]: Ethernet1/4
++   mode: ce
++   name: ANSIBLE_WEB
++   shutdown: False
++   state: active
++   vlan_id: 200
++  201:
++   interfaces:
++    index[0]: Port-channel1
++    index[1]: Ethernet1/3
++    index[2]: Ethernet1/4
++   mode: ce
++   name: ANSIBLE_DB
++   shutdown: False
++   state: active
++   vlan_id: 201

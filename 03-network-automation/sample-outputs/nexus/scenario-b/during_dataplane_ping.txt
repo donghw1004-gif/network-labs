@@ -1,0 +1,10 @@
+=== ACC-SW: ping 10.10.20.12 repeat 5 ===
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 10.10.20.12, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 6/6/9 ms
+=== ACC-SW: ping 8.8.8.8 repeat 5 ===
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 8.8.8.8, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 7/11/24 ms

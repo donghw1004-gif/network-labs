@@ -1,0 +1,5 @@
+{% for lb in lab_loopbacks %}
+interface loopback{{ lb.id }}
+  description {{ lb.desc }}
+  ip address {{ lb.ip }}
+{% endfor %}

@@ -1,0 +1,16 @@
+---
+- name: Back up Catalyst 9000 Stack IOS-XE running configuration
+  hosts: c9k_stack
+  gather_facts: false
+  tasks:
+    - name: Retrieve IOS-XE running-config
+      cisco.ios.ios_command:
+        commands:
+          - show running-config
+      register: cfg
+
+    - name: Save backup to local backups/
+      ansible.builtin.copy:
+        content: "{{ cfg.stdout[0] }}\n"
+        dest: "{{ playbook_dir }}/../../../backups/{{ inventory_hostname }}.cfg"
+      delegate_to: localhost

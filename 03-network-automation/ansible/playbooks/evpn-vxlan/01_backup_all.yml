@@ -1,0 +1,48 @@
+---
+- name: Back up Cisco NX-OS running configurations
+  hosts: nxos
+  gather_facts: false
+  tasks:
+    - name: Retrieve NX-OS running-config
+      cisco.nxos.nxos_command:
+        commands:
+          - show running-config
+      register: cfg
+
+    - name: Save sanitized backup to local backups/
+      ansible.builtin.copy:
+        content: "{{ cfg.stdout[0] | regex_replace('(?m)^!Time:.*\\n', '') }}\n"
+        dest: "{{ playbook_dir }}/../../../backups/{{ inventory_hostname }}.cfg"
+      delegate_to: localhost
+
+- name: Back up Cisco IOS / IOL running configurations
+  hosts: ios
+  gather_facts: false
+  tasks:
+    - name: Retrieve IOS running-config
+      cisco.ios.ios_command:
+        commands:
+          - show running-config
+      register: cfg
+
+    - name: Save backup to local backups/
+      ansible.builtin.copy:
+        content: "{{ cfg.stdout[0] }}\n"
+        dest: "{{ playbook_dir }}/../../../backups/{{ inventory_hostname }}.cfg"
+      delegate_to: localhost
+
+- name: Back up Arista EOS running configurations
+  hosts: eos
+  gather_facts: false
+  tasks:
+    - name: Retrieve EOS running-config
+      arista.eos.eos_command:
+        commands:
+          - show running-config
+      register: cfg
+
+    - name: Save backup to local backups/
+      ansible.builtin.copy:
+        content: "{{ cfg.stdout[0] }}\n"
+        dest: "{{ playbook_dir }}/../../../backups/{{ inventory_hostname }}.cfg"
+      delegate_to: localhost

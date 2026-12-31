@@ -1,0 +1,7 @@
+---
+nxos:
+  platform: cisco_nxos
+ios:
+  platform: cisco_ios
+eos:
+  platform: arista_eos

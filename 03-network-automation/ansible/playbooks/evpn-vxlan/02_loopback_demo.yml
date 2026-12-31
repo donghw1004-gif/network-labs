@@ -1,0 +1,18 @@
+---
+- name: Deploy test loopbacks on NX-OS spines via host_vars and Jinja2
+  hosts: SPINE1,SPINE2
+  gather_facts: false
+  tasks:
+    - name: Render and apply loopback configuration (supports --check --diff)
+      cisco.nxos.nxos_config:
+        src: ../../templates/nxos_loopback.j2
+
+    - name: Verify deployed loopback interfaces
+      cisco.nxos.nxos_command:
+        commands:
+          - show ip interface brief | include Lo99
+      register: verify_out
+
+    - name: Display verification output
+      ansible.builtin.debug:
+        var: verify_out.stdout_lines

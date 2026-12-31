@@ -1,0 +1,28 @@
+---
+SPINE1:
+  hostname: 172.16.100.141
+  groups: [nxos]
+SPINE2:
+  hostname: 172.16.100.142
+  groups: [nxos]
+LEAF1:
+  hostname: 172.16.100.143
+  groups: [nxos]
+LEAF2:
+  hostname: 172.16.100.144
+  groups: [nxos]
+BLEAF3:
+  hostname: 172.16.100.145
+  groups: [nxos]
+ACC-SW:
+  hostname: 172.16.100.146
+  groups: [ios]
+H2:
+  hostname: 172.16.100.147
+  groups: [ios]
+EXT-R:
+  hostname: 172.16.100.148
+  groups: [ios]
+LEAF4:
+  hostname: 172.16.100.149
+  groups: [eos]

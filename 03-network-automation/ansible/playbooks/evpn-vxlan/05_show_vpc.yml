@@ -1,0 +1,14 @@
+---
+- name: Check Cisco NX-OS vPC status on LEAF1 and LEAF2
+  hosts: LEAF1,LEAF2
+  gather_facts: false
+  tasks:
+    - name: Query vPC brief status
+      cisco.nxos.nxos_command:
+        commands:
+          - show vpc brief
+      register: nxos_vpc
+
+    - name: Print vPC brief output
+      ansible.builtin.debug:
+        var: nxos_vpc.stdout_lines[0]

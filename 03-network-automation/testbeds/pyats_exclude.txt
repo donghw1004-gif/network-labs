@@ -1,0 +1,32 @@
+# Dynamic operational fields excluded during `pyats diff` to eliminate false positives
+# Usage:
+#   pyats diff pre post --exclude $(tr '\n' ' ' < testbeds/pyats_exclude.txt | sed 's/#.*//') --output diff_clean
+#
+# IS-IS & LSDB dynamic timers/checksums
+hold_timer
+checksum
+remaining_lifetime
+sequence
+# BGP & Routing dynamic uptime/message counters
+uptime
+up_down
+last_reset
+msg_rcvd
+msg_sent
+in_q
+out_q
+updated
+# Interface dynamic counters & flaps
+in_pkts
+out_pkts
+in_octets
+out_octets
+in_broadcast_pkts
+out_broadcast_pkts
+in_multicast_pkts
+out_multicast_pkts
+in_unicast_pkts
+out_unicast_pkts
+last_change
+counters
+accounting

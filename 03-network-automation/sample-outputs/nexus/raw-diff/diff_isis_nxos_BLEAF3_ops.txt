@@ -1,0 +1,67 @@
+--- golden/isis_nxos_BLEAF3_ops.txt
++++ after/isis_nxos_BLEAF3_ops.txt
+ info:
+  instance:
+   UNDERLAY:
+    vrf:
+     default:
+      interfaces:
+       Ethernet1/1:
+        adjacencies:
+         SPINE1:
+          neighbor_snpa:
+           N/A:
+            level:
+             level-2:
+-             hold_timer: 28
++             hold_timer: 24
+       Ethernet1/2:
+        adjacencies:
+         SPINE2:
+          neighbor_snpa:
+           N/A:
+            level:
+             level-2:
+-             hold_timer: 26
++             hold_timer: 28
+ lsdb:
+  instance:
+   UNDERLAY:
+    vrf:
+     default:
+      level_db:
+       2:
+        BLEAF3.00-00:
+-        checksum: 0xF5ED
++        checksum: 0xF3EE
+-        remaining_lifetime: 951
++        remaining_lifetime: 1177
+-        sequence: 0x000000C9
++        sequence: 0x000000CA
+        LEAF1.00-00:
+-        remaining_lifetime: 1073
++        remaining_lifetime: 750
+        LEAF2.00-00:
+-        checksum: 0xABA1
++        checksum: 0xA9A2
+-        remaining_lifetime: 702
++        remaining_lifetime: 968
+-        sequence: 0x000000DD
++        sequence: 0x000000DE
+        LEAF4.00-00:
+-        checksum: 0x34DD
++        checksum: 0x32DE
+-        remaining_lifetime: 340
++        remaining_lifetime: 897
+-        sequence: 0x00000021
++        sequence: 0x00000022
+        SPINE1.00-00:
+-        remaining_lifetime: 1190
++        remaining_lifetime: 868
+        SPINE2.00-00:
+-        checksum: 0x767E
++        checksum: 0x747F
+-        remaining_lifetime: 948
++        remaining_lifetime: 1137
+-        sequence: 0x000000CC
++        sequence: 0x000000CD

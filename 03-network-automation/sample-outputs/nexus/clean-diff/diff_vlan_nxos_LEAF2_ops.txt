@@ -1,0 +1,17 @@
+--- golden/vlan_nxos_LEAF2_ops.txt
++++ after/vlan_nxos_LEAF2_ops.txt
+ info:
+  vlans:
+   configuration:
++   100:
++    ip_igmp_snooping: enabled
++  100:
++   interfaces:
++    index[0]: Port-channel1
++    index[1]: Ethernet1/3
++    index[2]: Ethernet1/4
++   mode: ce
++   name: VLAN0100
++   shutdown: False
++   state: active
++   vlan_id: 100

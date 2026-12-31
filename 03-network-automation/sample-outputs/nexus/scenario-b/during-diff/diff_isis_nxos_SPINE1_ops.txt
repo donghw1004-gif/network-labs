@@ -1,0 +1,86 @@
+--- snapshots/scB_pre/isis_nxos_SPINE1_ops.txt
++++ snapshots/scB_during/isis_nxos_SPINE1_ops.txt
+ info:
+  instance:
+   UNDERLAY:
+    vrf:
+     default:
+      interfaces:
+       Ethernet1/1:
+-       adjacencies:
+-        LEAF1:
+-         neighbor_snpa:
+-          N/A:
+-           level:
+-            level-2:
+-             hold_timer: 28
+-             state: Up
+       Ethernet1/2:
+-       adjacencies:
+-        LEAF2:
+-         neighbor_snpa:
+-          N/A:
+-           level:
+-            level-2:
+-             hold_timer: 22
+-             state: Up
+       Ethernet1/3:
+-       adjacencies:
+-        BLEAF3:
+-         neighbor_snpa:
+-          N/A:
+-           level:
+-            level-2:
+-             hold_timer: 29
+-             state: Up
+       Ethernet1/4:
+-       adjacencies:
+-        LEAF4:
+-         neighbor_snpa:
+-          N/A:
+-           level:
+-            level-2:
+-             hold_timer: 30
+-             state: Up
+ lsdb:
+  instance:
+   UNDERLAY:
+    vrf:
+     default:
+      level_db:
+       2:
+        SPINE1.00-00:
+         extended_ipv4_reachability:
+-         10.0.11.0/31:
+-          ip_prefix: 10.0.11.0
+-          metric: 40
+-          prefix_len: 31
+-          up_down: True
+-         10.0.12.0/31:
+-          ip_prefix: 10.0.12.0
+-          metric: 40
+-          prefix_len: 31
+-          up_down: True
+-         10.0.13.0/31:
+-          ip_prefix: 10.0.13.0
+-          metric: 40
+-          prefix_len: 31
+-          up_down: True
+-         10.0.14.0/31:
+-          ip_prefix: 10.0.14.0
+-          metric: 40
+-          prefix_len: 31
+-          up_down: True
+-        extended_is_neighbor:
+-         BLEAF3.00:
+-          metric: 40
+-          neighbor_id: BLEAF3.00
+-         LEAF1.00:
+-          metric: 40
+-          neighbor_id: LEAF1.00
+-         LEAF2.00:
+-          metric: 40
+-          neighbor_id: LEAF2.00
+-         LEAF4.00:
+-          metric: 40
+-          neighbor_id: LEAF4.00

@@ -1,0 +1,79 @@
+---
+- name: Verify Cisco NX-OS Underlay (IS-IS) and Overlay (BGP EVPN)
+  hosts: nxos
+  gather_facts: false
+  vars:
+    expected_evpn_peers: "{{ 4 if role == 'spine' else 2 }}"
+    min_isis_peers: "{{ 4 if role == 'spine' else 2 }}"
+  tasks:
+    - name: Retrieve native NX-OS JSON operational state
+      cisco.nxos.nxos_command:
+        commands:
+          - show isis adjacency | json
+          - show bgp l2vpn evpn summary | json
+      register: raw_json
+
+    - name: Extract IS-IS adjacencies and EVPN peers
+      ansible.builtin.set_fact:
+        isis_adjs: "{{ raw_json.stdout[0].TABLE_process_tag.ROW_process_tag.TABLE_vrf.ROW_vrf.TABLE_process_adj.ROW_process_adj }}"
+        evpn_peers: "{{ raw_json.stdout[1].TABLE_vrf.ROW_vrf.TABLE_af.ROW_af.TABLE_saf.ROW_saf.TABLE_neighbor.ROW_neighbor }}"
+
+    - name: Assert IS-IS adjacencies are UP and meet expected count
+      ansible.builtin.assert:
+        that:
+          - (isis_adjs | selectattr('adj-state-out', 'equalto', 'UP') | list | length) >= (min_isis_peers | int)
+        success_msg: "PASS: {{ inventory_hostname }} IS-IS UP={{ isis_adjs | selectattr('adj-state-out', 'equalto', 'UP') | list | length }} (expected >={{ min_isis_peers }})"
+        fail_msg: "FAIL: {{ inventory_hostname }} IS-IS adjacency count below expected threshold."
+
+    - name: Assert BGP L2VPN EVPN peers are all Established
+      ansible.builtin.assert:
+        that:
+          - (evpn_peers | selectattr('state', 'equalto', 'Established') | list | length) == (expected_evpn_peers | int)
+        success_msg: "PASS: {{ inventory_hostname }} EVPN Established={{ evpn_peers | selectattr('state', 'equalto', 'Established') | list | length }}/{{ expected_evpn_peers }}"
+        fail_msg: "FAIL: {{ inventory_hostname }} BGP EVPN peer verification failed."
+
+- name: Verify LEAF1/LEAF2 vPC active-active health and consistency
+  hosts: LEAF1,LEAF2
+  gather_facts: false
+  tasks:
+    - name: Retrieve native NX-OS vPC JSON state
+      cisco.nxos.nxos_command:
+        commands:
+          - show vpc brief | json
+      register: vpc_raw
+
+    - name: Assert vPC Peer-Link, Keepalive, and Type-1/Type-2 consistency
+      vars:
+        vpc: "{{ vpc_raw.stdout[0] }}"
+      ansible.builtin.assert:
+        that:
+          - vpc['vpc-peer-status'] == 'peer-ok'
+          - vpc['vpc-peer-keepalive-status'] == 'peer-alive'
+          - vpc['vpc-peer-consistency'] == 'consistent'
+          - vpc['vpc-type-2-consistency'] == 'consistent'
+        success_msg: "PASS: {{ inventory_hostname }} vPC healthy (role={{ vpc['vpc-role'] }}, peer={{ vpc['vpc-peer-status'] }})"
+        fail_msg: "FAIL: {{ inventory_hostname }} vPC consistency check failed."
+
+- name: Verify Arista EOS (LEAF4) Underlay and EVPN Overlay
+  hosts: eos
+  gather_facts: false
+  tasks:
+    - name: Retrieve native EOS JSON operational state
+      arista.eos.eos_command:
+        commands:
+          - show isis neighbors | json
+          - show bgp evpn summary | json
+      register: eos_raw
+
+    - name: Assert LEAF4 IS-IS (2 peers) and EVPN (2 peers) are healthy
+      vars:
+        isis_dict: "{{ eos_raw.stdout[0] if eos_raw.stdout[0] is mapping else (eos_raw.stdout[0] | from_json) }}"
+        evpn_dict: "{{ eos_raw.stdout[1] if eos_raw.stdout[1] is mapping else (eos_raw.stdout[1] | from_json) }}"
+        eos_isis_neighbors: "{{ isis_dict.vrfs.default.isisInstances.UNDERLAY.neighbors | dict2items }}"
+        eos_evpn_peers: "{{ evpn_dict.vrfs.default.peers | dict2items }}"
+      ansible.builtin.assert:
+        that:
+          - (eos_isis_neighbors | length) >= 2
+          - (eos_evpn_peers | selectattr('value.peerState', 'equalto', 'Established') | list | length) == 2
+        success_msg: "PASS: {{ inventory_hostname }} (Arista EOS) IS-IS={{ eos_isis_neighbors | length }}, EVPN=2/2"
+        fail_msg: "FAIL: {{ inventory_hostname }} (Arista EOS) verification failed."

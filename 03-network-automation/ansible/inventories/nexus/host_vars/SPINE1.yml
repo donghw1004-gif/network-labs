@@ -1,0 +1,8 @@
+---
+lab_loopbacks:
+  - id: 99
+    ip: 10.99.0.1/32
+    desc: "ANSIBLE-DEMO-SPINE1"
+  - id: 98
+    ip: 10.98.0.1/32
+    desc: "ANSIBLE-DEMO-SPINE1"

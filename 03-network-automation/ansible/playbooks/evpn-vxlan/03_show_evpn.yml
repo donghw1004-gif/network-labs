@@ -1,0 +1,14 @@
+---
+- name: Check Cisco NX-OS BGP L2VPN EVPN neighbors
+  hosts: nxos
+  gather_facts: false
+  tasks:
+    - name: Query EVPN summary
+      cisco.nxos.nxos_command:
+        commands:
+          - show bgp l2vpn evpn summary
+      register: nxos_evpn
+
+    - name: Print EVPN summary
+      ansible.builtin.debug:
+        var: nxos_evpn.stdout_lines[0]

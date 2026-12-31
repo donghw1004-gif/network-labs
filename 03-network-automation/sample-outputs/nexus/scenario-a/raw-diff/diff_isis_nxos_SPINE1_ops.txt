@@ -1,0 +1,73 @@
+--- snapshots/scA_pre/isis_nxos_SPINE1_ops.txt
++++ snapshots/scA_post/isis_nxos_SPINE1_ops.txt
+ info:
+  instance:
+   UNDERLAY:
+    vrf:
+     default:
+      interfaces:
+       Ethernet1/1:
+        adjacencies:
+         LEAF1:
+          neighbor_snpa:
+           N/A:
+            level:
+             level-2:
+-             hold_timer: 24
++             hold_timer: 28
+       Ethernet1/2:
+        adjacencies:
+         LEAF2:
+          neighbor_snpa:
+           N/A:
+            level:
+             level-2:
+-             hold_timer: 25
++             hold_timer: 30
+       Ethernet1/3:
+        adjacencies:
+         BLEAF3:
+          neighbor_snpa:
+           N/A:
+            level:
+             level-2:
+-             hold_timer: 23
++             hold_timer: 29
+       Ethernet1/4:
+        adjacencies:
+         LEAF4:
+          neighbor_snpa:
+           N/A:
+            level:
+             level-2:
+-             hold_timer: 25
++             hold_timer: 33
+ lsdb:
+  instance:
+   UNDERLAY:
+    vrf:
+     default:
+      level_db:
+       2:
+        BLEAF3.00-00:
+-        remaining_lifetime: 856
++        remaining_lifetime: 777
+        LEAF1.00-00:
+-        remaining_lifetime: 1045
++        remaining_lifetime: 966
+        LEAF2.00-00:
+-        remaining_lifetime: 1046
++        remaining_lifetime: 966
+        LEAF4.00-00:
+-        checksum: 0x022C
++        checksum: 0xFF2D
+-        remaining_lifetime: 364
++        remaining_lifetime: 1120
+-        sequence: 0x00000004
++        sequence: 0x00000005
+        SPINE1.00-00:
+-        remaining_lifetime: 856
++        remaining_lifetime: 776
+        SPINE2.00-00:
+-        remaining_lifetime: 857
++        remaining_lifetime: 777

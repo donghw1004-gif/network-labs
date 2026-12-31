@@ -1,0 +1,29 @@
+---
+# Usage:
+#   Dry-run:  ansible-playbook ansible/playbooks/evpn-vxlan/04_vlans_manage.yml --check -v
+#   Apply:    ansible-playbook ansible/playbooks/evpn-vxlan/04_vlans_manage.yml
+#   Cleanup:  ansible-playbook ansible/playbooks/evpn-vxlan/04_vlans_manage.yml -e vlan_state=deleted
+#
+# Guardrail: Avoid `state=overridden` on live fabrics as it removes unlisted EVPN VLANs.
+
+- name: Manage declarative test VLANs on Cisco NX-OS
+  hosts: LEAF1,LEAF2
+  gather_facts: false
+  vars:
+    vlan_state: merged
+  tasks:
+    - name: Apply VLAN state ({{ vlan_state }}) on NX-OS
+      cisco.nxos.nxos_vlans:
+        config: "{{ demo_vlans }}"
+        state: "{{ vlan_state }}"
+
+- name: Manage declarative test VLANs on Arista EOS
+  hosts: LEAF4
+  gather_facts: false
+  vars:
+    vlan_state: merged
+  tasks:
+    - name: Apply VLAN state ({{ vlan_state }}) on EOS
+      arista.eos.eos_vlans:
+        config: "{{ demo_vlans }}"
+        state: "{{ vlan_state }}"

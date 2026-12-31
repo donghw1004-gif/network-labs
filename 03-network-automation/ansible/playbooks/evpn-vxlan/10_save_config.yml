@@ -1,0 +1,24 @@
+---
+- name: Save modified NX-OS configurations
+  hosts: nxos
+  gather_facts: false
+  tasks:
+    - name: Persist running-config to startup-config (NX-OS)
+      cisco.nxos.nxos_config:
+        save_when: modified
+
+- name: Save modified IOS configurations
+  hosts: ios
+  gather_facts: false
+  tasks:
+    - name: Persist running-config to startup-config (IOS)
+      cisco.ios.ios_config:
+        save_when: modified
+
+- name: Save modified EOS configurations
+  hosts: eos
+  gather_facts: false
+  tasks:
+    - name: Persist running-config to startup-config (EOS)
+      arista.eos.eos_config:
+        save_when: modified

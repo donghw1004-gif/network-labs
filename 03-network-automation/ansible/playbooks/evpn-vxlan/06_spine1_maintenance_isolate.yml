@@ -1,0 +1,49 @@
+---
+# Planned Maintenance Isolation Playbook for SPINE1 (Cisco NX-OS)
+# Keeps out-of-band mgmt0 reachable while gracefully draining underlay transit
+# and isolating fabric links Ethernet1/1-4 so SPINE2 carries 100% of fabric traffic.
+#
+# Usage:
+#   Dry-run: ansible-playbook ansible/playbooks/evpn-vxlan/06_spine1_maintenance_isolate.yml --check --diff
+#   Apply:   ansible-playbook ansible/playbooks/evpn-vxlan/06_spine1_maintenance_isolate.yml
+
+- name: Gracefully isolate SPINE1 for planned maintenance window
+  hosts: SPINE1
+  gather_facts: false
+  vars:
+    isis_process_tag: UNDERLAY
+    fabric_interfaces:
+      - Ethernet1/1
+      - Ethernet1/2
+      - Ethernet1/3
+      - Ethernet1/4
+  tasks:
+    - name: Set IS-IS overload-bit to drain transit traffic gracefully
+      cisco.nxos.nxos_config:
+        parents:
+          - "router isis {{ isis_process_tag }}"
+        lines:
+          - set-overload-bit always
+
+    - name: Wait 5 seconds for leaf SPF reconvergence onto SPINE2
+      ansible.builtin.pause:
+        seconds: 5
+      when: not ansible_check_mode
+
+    - name: Administratively shut down SPINE1 fabric links (preserving mgmt0)
+      cisco.nxos.nxos_config:
+        parents:
+          - "interface {{ item }}"
+        lines:
+          - shutdown
+      loop: "{{ fabric_interfaces }}"
+
+    - name: Verify SPINE1 fabric interfaces are administratively down
+      cisco.nxos.nxos_command:
+        commands:
+          - show interface brief | include Eth1/[1-4]
+      register: intf_state
+
+    - name: Display SPINE1 isolation state
+      ansible.builtin.debug:
+        var: intf_state.stdout_lines[0]

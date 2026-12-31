@@ -1,0 +1,5 @@
+---
+# Sanitized defaults: inject credentials at runtime via environment variables
+# (NET_USERNAME / NET_PASSWORD) in scripts/baseline.py and tests/.
+username: "<SET_VIA_NET_USERNAME_ENV>"
+password: "<SET_VIA_NET_PASSWORD_ENV>"

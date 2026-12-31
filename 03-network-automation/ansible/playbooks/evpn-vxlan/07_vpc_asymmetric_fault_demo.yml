@@ -1,0 +1,17 @@
+---
+# Controlled Fault-Injection Playbook (Single-Side vPC Drift Simulation)
+# Intentionally applies demo_vlans ONLY to LEAF1 (omitting peer LEAF2 and Arista LEAF4)
+# so post-change validation (baseline.py diff / pyATS diff / vPC consistency checks)
+# demonstrates automated detection of asymmetric provisioning errors.
+#
+# Follow up with `04_vlans_manage.yml` to remediate across LEAF1/LEAF2/LEAF4,
+# and `04_vlans_manage.yml -e vlan_state=deleted` to roll back cleanly.
+
+- name: Simulate asymmetric single-side VLAN provisioning on LEAF1 only
+  hosts: LEAF1
+  gather_facts: false
+  tasks:
+    - name: Apply demo_vlans on LEAF1 only (intentional drift for testing)
+      cisco.nxos.nxos_vlans:
+        config: "{{ demo_vlans }}"
+        state: merged

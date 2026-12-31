@@ -1,0 +1,94 @@
+# Sanitized Cisco pyATS / Genie Testbed
+# Export credentials before running pyATS:
+#   export NET_USERNAME="admin"
+#   export NET_PASSWORD="<your-lab-password>"
+testbed:
+  name: vxlan-evpn-lab
+  credentials:
+    default:
+      username: "%ENV{NET_USERNAME}"
+      password: "%ENV{NET_PASSWORD}"
+    enable:
+      password: "%ENV{NET_PASSWORD}"
+
+devices:
+  SPINE1:
+    os: nxos
+    type: switch
+    connections:
+      cli:
+        protocol: ssh
+        ip: 172.16.100.141
+        ssh_options: "-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
+
+  SPINE2:
+    os: nxos
+    type: switch
+    connections:
+      cli:
+        protocol: ssh
+        ip: 172.16.100.142
+        ssh_options: "-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
+
+  LEAF1:
+    os: nxos
+    type: switch
+    connections:
+      cli:
+        protocol: ssh
+        ip: 172.16.100.143
+        ssh_options: "-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
+
+  LEAF2:
+    os: nxos
+    type: switch
+    connections:
+      cli:
+        protocol: ssh
+        ip: 172.16.100.144
+        ssh_options: "-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
+
+  BLEAF3:
+    os: nxos
+    type: switch
+    connections:
+      cli:
+        protocol: ssh
+        ip: 172.16.100.145
+        ssh_options: "-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
+
+  ACC-SW:
+    os: ios
+    type: switch
+    connections:
+      cli:
+        protocol: ssh
+        ip: 172.16.100.146
+        ssh_options: "-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
+
+  H2:
+    os: ios
+    type: router
+    connections:
+      cli:
+        protocol: ssh
+        ip: 172.16.100.147
+        ssh_options: "-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
+
+  EXT-R:
+    os: ios
+    type: router
+    connections:
+      cli:
+        protocol: ssh
+        ip: 172.16.100.148
+        ssh_options: "-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
+
+  LEAF4:
+    os: eos
+    type: switch
+    connections:
+      cli:
+        protocol: ssh
+        ip: 172.16.100.149
+        ssh_options: "-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"

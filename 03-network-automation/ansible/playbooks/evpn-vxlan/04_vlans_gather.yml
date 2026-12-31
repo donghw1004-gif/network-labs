@@ -1,0 +1,26 @@
+---
+- name: Gather Cisco NX-OS VLANs as structured YAML
+  hosts: LEAF1,LEAF2
+  gather_facts: false
+  tasks:
+    - name: Gather NX-OS VLAN state
+      cisco.nxos.nxos_vlans:
+        state: gathered
+      register: nxos_vlans_out
+
+    - name: Display gathered NX-OS VLANs
+      ansible.builtin.debug:
+        var: nxos_vlans_out.gathered
+
+- name: Gather Arista EOS VLANs as structured YAML
+  hosts: LEAF4
+  gather_facts: false
+  tasks:
+    - name: Gather EOS VLAN state
+      arista.eos.eos_vlans:
+        state: gathered
+      register: eos_vlans_out
+
+    - name: Display gathered EOS VLANs
+      ansible.builtin.debug:
+        var: eos_vlans_out.gathered
